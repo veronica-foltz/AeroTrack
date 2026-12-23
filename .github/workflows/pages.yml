@@ -1,0 +1,28 @@
+name: WebAssembly demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y emscripten libeigen3-dev
+      - run: mkdir -p dist && cp web/index.html dist/ && em++ web/core.cpp -std=c++17 -O2 -I/usr/include/eigen3 -sMODULARIZE=1 -sEXPORT_NAME=createEngine -sENVIRONMENT=web -o dist/engine.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
