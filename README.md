@@ -1,5 +1,8 @@
 # AeroTrack
 
-Civilian radar tracking simulator using C++17, SFML 2 and Eigen 3. Synthetic aircraft only; not for operational aviation.
+A C++17 civilian radar visualization and synthetic aircraft tracking simulator using SFML 2.x and Eigen 3. Includes noisy observations, constant-velocity Kalman filtering, track history, projected positions and adjustable playback and range. Aircraft identities are assumed known; the sweep is visual rather than a sensor model. Not intended for operational aviation.
 
-Build with `cmake -S . -B build && cmake --build build`. Run tests with `ctest --test-dir build --output-on-failure`.
+## Build
+Install CMake, SFML 2.x and Eigen 3. On macOS: `brew install cmake sfml@2 eigen`. Configure with `cmake -S . -B build -DCMAKE_PREFIX_PATH=$(brew --prefix sfml@2)` on macOS, or `cmake -S . -B build` on Linux. Then `cmake --build build`, `ctest --test-dir build --output-on-failure`, and `./build/aerotrack`.
+
+Controls: Space pauses; Up/Down changes playback speed; +/- adjusts range; Escape exits. CI builds and tests on Linux.

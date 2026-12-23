@@ -1,9 +1,2 @@
-
 build/
-cmake-build-*/
 .DS_Store
-.vscode/
-.idea/
-*.o
-*.out
-*.dSYM/
